@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Secure HR meeting booking for employees and staff."
+  />
+  <title>HR Meeting Scheduler</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="#booking" aria-label="HR scheduler home">
+      <span class="brand-mark">HR</span>
+      <span>
+        <strong>HR Meeting Scheduler</strong>
+        <small>Employee and staff appointments</small>
+      </span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#booking">Book</a>
+      <a href="#admin">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Private scheduling</p>
+        <h1 id="hero-title">Book a meeting with HR.</h1>
+        <p>
+          Choose an open date and time, share a short reason for the meeting, and receive a
+          confirmation. Unavailable and already-booked slots are hidden automatically.
+        </p>
+      </div>
+      <aside class="status-panel" aria-label="Scheduling safeguards">
+        <div>
+          <span>Availability</span>
+          <strong data-open-slot-count>Loading</strong>
+        </div>
+        <div>
+          <span>Admin visibility</span>
+          <strong>Password protected</strong>
+        </div>
+        <div>
+          <span>Confirmations</span>
+          <strong>HR and requester</strong>
+        </div>
+      </aside>
+    </section>
+
+    <section id="booking" class="section booking-layout" aria-labelledby="booking-title">
+      <div class="section-heading">
+        <p class="eyebrow">Step 1</p>
+        <h2 id="booking-title">Select an available appointment.</h2>
+      </div>
+
+      <div class="booking-grid">
+        <section class="panel calendar-panel" aria-label="Available dates">
+          <div class="panel-header">
+            <button class="icon-button" type="button" data-prev-month aria-label="Previous month">
+              &#8249;
+            </button>
+            <h3 data-month-label>Month</h3>
+            <button class="icon-button" type="button" data-next-month aria-label="Next month">
+              &#8250;
+            </button>
+          </div>
+          <div class="weekdays" aria-hidden="true">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="calendar" data-calendar></div>
+        </section>
+
+        <section class="panel slots-panel" aria-labelledby="slots-title">
+          <div class="panel-title-row">
+            <div>
+              <p class="eyebrow">Step 2</p>
+              <h3 id="slots-title">Open time slots</h3>
+            </div>
+            <p data-selected-date-label>No date selected</p>
+          </div>
+          <div class="slot-list" data-slot-list></div>
+        </section>
+
+        <section class="panel form-panel" aria-labelledby="request-title">
+          <div>
+            <p class="eyebrow">Step 3</p>
+            <h3 id="request-title">Your meeting details</h3>
+          </div>
+          <form data-booking-form>
+            <label>
+              Name
+              <input name="name" autocomplete="name" required />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" autocomplete="email" required />
+            </label>
+            <label>
+              Reason for meeting
+              <textarea name="reason" rows="4" required></textarea>
+            </label>
+            <input type="hidden" name="date" data-selected-date />
+            <input type="hidden" name="time" data-selected-time />
+            <button class="button primary" type="submit">Book HR meeting</button>
+            <p class="form-note" data-booking-message>Please select a date and time to continue.</p>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section class="section confirmation-section" data-confirmation hidden>
+      <div class="confirmation-card">
+        <p class="eyebrow">Confirmed</p>
+        <h2>Your meeting request is booked.</h2>
+        <p data-confirmation-copy></p>
+      </div>
+    </section>
+
+    <section id="admin" class="section admin-section" aria-labelledby="admin-title">
+      <div class="section-heading">
+        <p class="eyebrow">HR admin</p>
+        <h2 id="admin-title">Manage bookings and unavailable times.</h2>
+      </div>
+
+      <form class="panel login-panel" data-admin-login>
+        <label>
+          Admin password
+          <input name="password" type="password" autocomplete="current-password" required />
+        </label>
+        <button class="button primary" type="submit">Unlock admin dashboard</button>
+        <p class="form-note" data-admin-login-message>Only authorized HR staff should access reservation details.</p>
+      </form>
+
+      <div class="admin-dashboard" data-admin-dashboard hidden>
+        <div class="admin-toolbar">
+          <div>
+            <p class="eyebrow">Dashboard</p>
+            <h3>Bookings</h3>
+          </div>
+          <button class="button secondary" type="button" data-admin-logout>Lock dashboard</button>
+        </div>
+
+        <div class="admin-grid">
+          <section class="panel" aria-labelledby="bookings-title">
+            <h4 id="bookings-title">Scheduled meetings</h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Reason</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody data-admin-bookings></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel admin-controls" aria-labelledby="blocks-title">
+            <h4 id="blocks-title">Blocked availability</h4>
+            <form data-block-date-form>
+              <label>
+                Block full date
+                <input name="date" type="date" required />
+              </label>
+              <button class="button primary" type="submit">Add blocked date</button>
+            </form>
+            <form data-block-slot-form>
+              <label>
+                Block specific date
+                <input name="date" type="date" required />
+              </label>
+              <label>
+                Block time slot
+                <select name="time" data-block-time-select required></select>
+              </label>
+              <button class="button primary" type="submit">Add blocked slot</button>
+            </form>
+            <div>
+              <h5>Current blocks</h5>
+              <ul class="block-list" data-block-list></ul>
+            </div>
+            <p class="form-note" data-admin-message></p>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>HR Meeting Scheduler keeps booking details visible only to authorized HR staff.</p>
+  </footer>
+
+  <template data-booking-row-template>
+    <tr>
+      <td data-cell-name></td>
+      <td data-cell-email></td>
+      <td><input data-edit-date type="date" /></td>
+      <td><select data-edit-time></select></td>
+      <td><textarea data-edit-reason rows="2"></textarea></td>
+      <td>
+        <div class="row-actions">
+          <button class="button small secondary" type="button" data-save-booking>Save</button>
+          <button class="button small danger" type="button" data-cancel-booking>Cancel</button>
+        </div>
+      </td>
+    </tr>
+  </template>
+</body>
+</html>
